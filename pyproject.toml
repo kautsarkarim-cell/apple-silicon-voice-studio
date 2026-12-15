@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apple-silicon-voice-studio"
+version = "1.0.0"
+description = "Offline Apple Silicon (MLX) AI voiceover engine with automated FFmpeg broadcast sidechain mastering at $0 API cost."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["apple-silicon", "mlx", "tts", "voice-cloning", "ffmpeg", "audio-mastering", "local-ai"]
+dependencies = [
+    "mlx-audio>=0.2.0",
+    "numpy>=1.26.0",
+    "soundfile>=0.12.1",
+    "imageio-ffmpeg>=0.5.1",
+]
+
+[project.optional-dependencies]
+demo = [
+    "imageio-ffmpeg>=0.5.1",
+]
+
+[project.scripts]
+voice-studio = "src.voice_studio:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

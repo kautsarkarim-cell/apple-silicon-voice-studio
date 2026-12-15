@@ -1,0 +1,45 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Runtime Output, Voice Samples & Heavy Media
+voice-bank/
+bgm/
+output/
+samples/
+tmp/
+logs/
+*.log
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.safetensors
+*.gguf
+*.bin
+!docs/assets/*
+
+# Local Manifest Overrides
+voice_bank_manifest.json
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/

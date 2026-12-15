@@ -1,0 +1,43 @@
+{
+  "en": {
+    "charon": {
+      "wav": "voice-bank/en/ref_charon_en.wav",
+      "refText": "Reliable engineering systems eliminate unnecessary recurring cloud dependencies and keep inference predictable under load."
+    },
+    "sulafat": {
+      "wav": "voice-bank/en/ref_sulafat_en.wav",
+      "refText": "Moving voice synthesis to local Apple Silicon hardware removes external rate limits and protects sensitive script data."
+    },
+    "sadaltager": {
+      "wav": "voice-bank/en/ref_sadaltager_en.wav",
+      "refText": "Batching multi-scene scripts into a single model load cuts cold-start overhead and accelerates daily content pipelines."
+    },
+    "kore": {
+      "wav": "voice-bank/en/ref_kore_en.wav",
+      "refText": "Automated sidechain ducking ensures background music supports the narration without competing for vocal clarity."
+    }
+  },
+  "id": {
+    "charon": {
+      "wav": "voice-bank/id/ref_charon_id.wav",
+      "refText": "Sistem produksi yang andal menghapus ketergantungan API berulang dan menjaga latensi tetap stabil tanpa batas kuota."
+    },
+    "sulafat": {
+      "wav": "voice-bank/id/ref_sulafat_id.wav",
+      "refText": "Menjalankan sintesis suara secara lokal di Apple Silicon menghemat biaya operasional sekaligus menjaga privasi data."
+    },
+    "sadaltager": {
+      "wav": "voice-bank/id/ref_sadaltager_id.wav",
+      "refText": "Mode batch memuat model cukup satu kali untuk merender banyak adegan dan episode secara konsisten."
+    },
+    "kore": {
+      "wav": "voice-bank/id/ref_kore_id.wav",
+      "refText": "Mastering otomatis dengan sidechain ducking membuat musik latar tetap halus tanpa menutupi kejernihan narasi."
+    }
+  },
+  "bgm": [
+    "bgm/bgm_exec_tech.wav",
+    "bgm/bgm_fintech_macro.wav",
+    "bgm/bgm_science_wonder.wav"
+  ]
+}

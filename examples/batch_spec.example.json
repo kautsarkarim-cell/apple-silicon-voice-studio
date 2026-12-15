@@ -1,0 +1,30 @@
+[
+  {
+    "episode": 1,
+    "id": "ep01_local_ai_roi",
+    "lang": "en",
+    "outDir": "output/ep01_local_ai_roi",
+    "scenes": [
+      {
+        "id": "s1_hook",
+        "text": "Why pay recurring cloud TTS fees and fight 429 rate limits when Apple Silicon runs voice synthesis locally at zero marginal cost?"
+      },
+      {
+        "id": "s2_architecture",
+        "text": "Load the MLX model once in batch mode, rotate four reference voices automatically, and master every track through an automated FFmpeg sidechain chain."
+      }
+    ]
+  },
+  {
+    "episode": 2,
+    "id": "ep02_privacy_first",
+    "lang": "en",
+    "outDir": "output/ep02_privacy_first",
+    "scenes": [
+      {
+        "id": "s1_hook",
+        "text": "For European and enterprise teams, local inference is not only about cost—it guarantees zero third-party data egress."
+      }
+    ]
+  }
+]

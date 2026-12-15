@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight test dependencies
+        run: pip install "imageio-ffmpeg>=0.5.1"
+
+      - name: Syntax and config validation
+        run: |
+          python -m py_compile src/__init__.py src/voice_studio.py tests/test_voice_studio.py
+          bash -n quickstart.sh
+          python -c "import json, tomllib, pathlib; json.loads(pathlib.Path('examples/voice_bank_manifest.example.json').read_text()); json.loads(pathlib.Path('examples/batch_spec.example.json').read_text()); tomllib.loads(pathlib.Path('pyproject.toml').read_text()); print('Config validation OK')"
+
+      - name: Run unit and FFmpeg Master Blueprint tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Static security and hygiene check
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\.|$)' | grep -v '\.env\.example$'; then
+            echo "ERROR: .env file must never be committed!"
+            exit 1
+          fi
+          if grep -rnE '(/Users/|/home/)[A-Za-z0-9_-]+' src/ tests/ examples/ docs/ README.md quickstart.sh pyproject.toml requirements.txt .env.example; then
+            echo "ERROR: Hardcoded user home path found!"
+            exit 1
+          fi
+          if grep -rnE '(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,}|hf_[0-9A-Za-z]{20,})' src/ tests/ examples/ docs/ README.md quickstart.sh .env.example; then
+            echo "ERROR: Potential secret token pattern found!"
+            exit 1
+          fi
+          echo "Hygiene check passed."
